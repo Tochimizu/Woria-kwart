@@ -1,0 +1,23 @@
+Nom du jeu : Woria kwart
+
+Code : 
+    Serveur : Rust avec opti pour CPU
+    CLI : HTML5 avec modeles 3.Js
+#Multijoeur
+Il y a 2 voitures
+Chaque voiture est composée des points suivants:
+    Vitesse   : freiner, acceleration, boost vitesse
+    Direction : Controlle la direction
+    Tirer des objets : 
+        Une bille qui fait 1 dégats
+
+Les équipes sont composées de 3 joueurs et chaque joueur ne peut controller qu'une partie de la voiture
+
+
+#GUI:
+    -Ajout d'une mini-map
+    -Modèles 3D simples
+
+#UX:
+    -Waiting room permettant de join le jeu et de savoir directement la partie que l'on controlle
+    -Les controlles doivent être personnalisables. Par défault, zqsd

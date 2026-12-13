@@ -1,0 +1,14 @@
+services:
+  server:
+    build: .
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    environment:
+      SERVER_ADDR: "0.0.0.0:8080"
+    restart: unless-stopped
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${WORIA_SUBNET:-10.245.237.0/24}"

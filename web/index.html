@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Woria Kwart — Une voiture, trois pilotes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Vue 3D de la course"></canvas>
+  <div class="shade"></div>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-icon">W</span><span>WORIA <b>KWART</b><small>CO-OP RACING CLUB</small></span></a><div class="connection"><span id="status-dot"></span><span id="connection">HORS LIGNE</span></div></header>
+  <main>
+    <section id="welcome" class="panel welcome">
+      <div class="eyebrow"><span></span> DEUX ÉQUIPES · SIX JOUEURS</div>
+      <h1>UNE VOITURE.<br><em>TROIS PILOTES.</em></h1>
+      <p>La vitesse, la direction, le tir : chacun son rôle. À vous de trouver le bon rythme ensemble.</p>
+      <form id="join-form">
+        <label for="name">TON PSEUDO</label><input id="name" maxlength="24" placeholder="Ex. Pilote42" required autocomplete="nickname">
+        <label for="room">CODE DU SALON</label><input id="room" maxlength="32" pattern="[A-Za-z0-9-]+" placeholder="Ex. course1" required autocomplete="off">
+        <button type="submit" class="primary">REJOINDRE LA COURSE <span>↗</span></button>
+      </form>
+      <div class="hint">Entre le même code que tes amis pour les retrouver.</div>
+    </section>
+
+    <section id="lobby" class="panel lobby hidden">
+      <div class="section-top"><div><div class="eyebrow"><span></span> SALON DE COURSE</div><h2>PRÊTS À <em>ROULER ?</em></h2></div><div class="room-code"><small>CODE DU SALON</small><strong id="room-label"></strong><button id="copy-room" type="button">COPIER LE LIEN</button></div></div>
+      <p class="subtle">Six pilotes, deux voitures. Choisis une place libre ou propose un échange.</p>
+      <div id="teams" class="teams"></div>
+      <div class="lobby-actions"><button id="ready" class="primary">JE SUIS PRÊT <span>↗</span></button><button id="settings" class="secondary">CONFIGURER MES TOUCHES</button><button id="leave" class="text-button">QUITTER</button></div>
+      <p id="waiting" class="hint">La course démarre quand les six pilotes sont prêts.</p>
+    </section>
+
+    <section id="race" class="race hidden" aria-live="polite">
+      <div class="race-header"><div><div class="eyebrow"><span></span> EN PISTE</div><h2 id="race-role">VITESSE</h2><p id="race-team"></p></div><div class="lap"><small>TOUR</small><strong id="lap">1 <i>/ 3</i></strong></div></div>
+      <div class="race-bottom"><div class="telemetry"><div><small>VITESSE</small><strong id="speed">0</strong><span>KM/H</span></div><div><small>ÉTAT</small><strong id="hp">● ● ●</strong><span id="penalty">VOITURE OK</span></div><div><small id="role-stat-label">BOOST</small><strong id="role-stat">PRÊT</strong><span id="controls-hint"></span></div></div><canvas id="minimap" width="180" height="180" aria-label="Mini-carte de la piste"></canvas></div>
+      <div id="crosshair" class="crosshair hidden">+</div>
+      <div id="overlay" class="race-overlay hidden"><div id="overlay-title"></div><p id="overlay-text"></p><button id="rematch" class="primary hidden">RETOUR AU SALON <span>↗</span></button></div>
+    </section>
+  </main>
+  <div id="toast" role="status" class="toast hidden"></div>
+  <dialog id="settings-dialog"><div class="dialog-head"><div><div class="eyebrow"><span></span> TON POSTE</div><h2>TES <em>TOUCHES</em></h2></div><button id="close-settings" class="icon-button" aria-label="Fermer">×</button></div><p class="subtle">Clique sur une action puis appuie sur la touche souhaitée.</p><div id="bindings"></div><p id="binding-error" class="error"></p><div class="dialog-actions"><button id="reset-bindings" class="secondary">PAR DÉFAUT</button><button id="save-bindings" class="primary">ENREGISTRER</button></div></dialog>
+  <dialog id="offer-dialog"><h2>ÉCHANGE DE <em>POSTE</em></h2><p id="offer-text"></p><div class="dialog-actions"><button id="decline-offer" class="secondary">REFUSER</button><button id="accept-offer" class="primary">ACCEPTER</button></div></dialog>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>

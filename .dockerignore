@@ -1,0 +1,4 @@
+.git
+server/target
+__pycache__
+.venv
